@@ -844,7 +844,7 @@ namespace HMS_OOP_Version
             isAdmitted = false;
             assignedDoctor = "";
 
-            Console.WriteLine("Patient discharged successfully!");
+           
         }
     }
     
