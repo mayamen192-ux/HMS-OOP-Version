@@ -303,50 +303,50 @@ namespace HMS_OOP_Version
                 Console.WriteLine("No patients currently admitted.");
             }
         }
-        public static void ShowPatientsByDepartment(string depName)
-        {
-            if (string.IsNullOrWhiteSpace(depName))
-            {
-                Console.WriteLine("Department name is not set.");
-                return;
-            }
+        //public static void ShowPatientsByDepartment(string depName)
+        //{
+        //    if (string.IsNullOrWhiteSpace(depName))
+        //    {
+        //        Console.WriteLine("Department name is not set.");
+        //        return;
+        //    }
 
-            bool deptFound = false;
+        //    bool deptFound = false;
 
-            Console.WriteLine("Patients in department '" + depName.ToUpper() + "':");
-            Console.WriteLine("----------------------------------------");
+        //    Console.WriteLine("Patients in department '" + depName.ToUpper() + "':");
+        //    Console.WriteLine("----------------------------------------");
 
-            foreach (Patient p in patients)
-            {
-                if (p == null)
-                    continue;
+        //    foreach (Patient p in patients)
+        //    {
+        //        if (p == null)
+        //            continue;
 
-                if (!string.IsNullOrEmpty(p.department) &&
-                    p.department.ToLower().Contains(depName.ToLower()))
-                {
-                    deptFound = true;
+        //        if (!string.IsNullOrEmpty(p.department) &&
+        //            p.department.ToLower().Contains(depName.ToLower()))
+        //        {
+        //            deptFound = true;
 
-                    string status = p.isAdmitted ? "Admitted" : "Not Admitted";
+        //            string status = p.isAdmitted ? "Admitted" : "Not Admitted";
 
-                    string displayDiagnosis = string.IsNullOrEmpty(p.diagnosis)
-                        ? "N/A"
-                        : (p.diagnosis.Length > 15
-                            ? p.diagnosis.Substring(0, 15) + "..."
-                            : p.diagnosis);
+        //            string displayDiagnosis = string.IsNullOrEmpty(p.diagnosis)
+        //                ? "N/A"
+        //                : (p.diagnosis.Length > 15
+        //                    ? p.diagnosis.Substring(0, 15) + "..."
+        //                    : p.diagnosis);
 
-                    Console.WriteLine("ID: " + p.patientID +
-                                      " | Name: " + p.name +
-                                      " | Diagnosis: " + displayDiagnosis +
-                                      " | Status: " + status +
-                                      " | Blood Type: " + p.bloodType);
-                }
-            }
+        //            Console.WriteLine("ID: " + p.patientID +
+        //                              " | Name: " + p.name +
+        //                              " | Diagnosis: " + displayDiagnosis +
+        //                              " | Status: " + status +
+        //                              " | Blood Type: " + p.bloodType);
+        //        }
+        //    }
 
-            if (!deptFound)
-            {
-                Console.WriteLine("No patients found in this department.");
-            }
-        }
+        //    if (!deptFound)
+        //    {
+        //        Console.WriteLine("No patients found in this department.");
+        //    }
+        //}
 
         public static void ShowPatientBillingSummary(Patient patient)
         {
@@ -561,7 +561,25 @@ namespace HMS_OOP_Version
                         Console.Write("Enter department name: ");
                         string deptName = Console.ReadLine().Trim().ToLower();
 
-                        ShowPatientsByDepartment(deptName);
+                        Department selectedDept = null;
+
+                        foreach (Department d in departments)
+                        {
+                            if (d.DepartmentName.Contains(deptName)) 
+                            {
+                                selectedDept = d;
+                                break;
+                            }
+                        }
+
+                        if (selectedDept == null)
+                        {
+                            Console.WriteLine("Department not found.");
+                        }
+                        else
+                        {
+                            selectedDept.ShowPatients(patients);
+                        }
                         break;
 
                     case 9: // Show Patient Billing Summary
@@ -885,11 +903,53 @@ namespace HMS_OOP_Version
         {
             this.DepartmentName = DepartmentName.Trim().ToLower();
         }
-       
+     
+           
+
+            //  Show patients for THIS department
+           public void ShowPatients(List<Patient> patients)
+{
+    if (patients == null || patients.Count == 0)
+    {
+        Console.WriteLine("No patients available.");
+        return;
+    }
+
+    bool found = false;
+
+    Console.WriteLine("Patients in Department: " + DepartmentName.ToUpper());
+    Console.WriteLine("----------------------------------------");
+
+    foreach (Patient p in patients)
+    {
+        if (p == null) continue;
+
+        if (!string.IsNullOrEmpty(p.department) &&
+            p.department.Trim().ToLower() == DepartmentName.Trim().ToLower())
+        {
+            found = true;
+
+            string status = p.isAdmitted ? "Admitted" : "Not Admitted";
+
+            Console.WriteLine("ID: " + p.patientID +
+                              " | Name: " + p.name +
+                              " | Diagnosis: " + p.diagnosis +
+                              " | Status: " + status +
+                              " | Blood Type: " + p.bloodType);
+        }
+    }
+
+    if (!found)
+    {
+        Console.WriteLine("No patients found in this department.");
+    }
+}
+        }
+
 
     }
 
-}
+
 
     
       
